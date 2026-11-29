@@ -13,6 +13,9 @@
             <h1>Iris Kayıtları</h1>
             <p><a href="{% url 'home' %}">Ana sayfaya dön</a></p>
             <p><a href="{% url 'sample_export' %}">CSV olarak indir</a></p>
+            {% if perms.iris.add_irissample %}
+            <p><a href="{% url 'sample_import' %}">CSV'den içe aktar</a></p>
+            {% endif %}
             <form method="get">
                 {{ search_form.as_p }}
                 <button type="submit">Ara</button>

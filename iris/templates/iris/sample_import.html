@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSV İçe Aktar</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>CSV İçe Aktar</h1>
+            <p class="subtitle">Iris kayıtlarını CSV dosyasından yükle.</p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Dosyayı yükle</button>
+            </form>
+
+            <p><a href="{% url 'sample_list' %}">Kayıt listesine dön</a></p>
+        </section>
+    </main>
+</body>
+</html>

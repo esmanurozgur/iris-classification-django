@@ -11,4 +11,5 @@ urlpatterns = [
     path("samples/<int:pk>/edit/", views.sample_update, name="sample_update"),
     path("samples/<int:pk>/delete/", views.sample_delete, name="sample_delete"),
     path("samples/export/", views.sample_export, name="sample_export"),
+    path("samples/import/", views.sample_import, name="sample_import"),
 ]
