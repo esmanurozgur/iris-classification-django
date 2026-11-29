@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iris kaydını sil</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>Iris kaydını sil</h1>
+            <p>
+                {{ sample.get_species_display }} türündeki
+                #{{ sample.id }} numaralı kaydı silmek istediğine emin misin?
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit">Evet, sil</button>
+            </form>
+
+            <p><a href="{% url 'sample_list' %}">Vazgeç ve listeye dön</a></p>
+        </section>
+    </main>
+</body>
+</html>

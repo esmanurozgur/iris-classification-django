@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kayıt Ol | Iris</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>Hesap Oluştur</h1>
+            <p class="subtitle">Yeni bir Iris hesabı oluştur.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Kayıt Ol</button>
+            </form>
+
+            <p>Zaten hesabın var mı? <a href="{% url 'login' %}">Giriş yap</a></p>
+        </section>
+    </main>
+</body>
+</html>

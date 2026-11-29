@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iris Kayıtları</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>Iris Kayıtları</h1>
+            <p><a href="{% url 'home' %}">Ana sayfaya dön</a></p>
+            <p><a href="{% url 'sample_export' %}">CSV olarak indir</a></p>
+            <form method="get">
+                {{ search_form.as_p }}
+                <button type="submit">Ara</button>
+                <a href="{% url 'sample_list' %}">Filtreleri temizle</a>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tür</th>
+                        <th>Çanak yaprağı uzunluğu</th>
+                        <th>Çanak yaprağı genişliği</th>
+                        <th>Taç yaprağı uzunluğu</th>
+                        <th>Taç yaprağı genişliği</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sample in samples %}
+                    <tr>
+                        <td>{{ sample.id }}</td>
+                        <td>{{ sample.get_species_display }}</td>
+                        <td>{{ sample.sepal_length_cm }}</td>
+                        <td>{{ sample.sepal_width_cm }}</td>
+                        <td>{{ sample.petal_length_cm }}</td>
+                        <td>{{ sample.petal_width_cm }}</td>
+                        <td>
+                            {% if perms.iris.change_irissample %}
+                                <a href="{% url 'sample_update' sample.pk %}">Düzenle</a>
+                            {% endif %}
+                            {% if perms.iris.delete_irissample %}
+                                <a href="{% url 'sample_delete' sample.pk %}">Sil</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">Henüz Iris kaydı yok..</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

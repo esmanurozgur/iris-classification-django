@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ana Sayfa | Iris</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>Hoş geldin, {{ request.user.username }}</h1>
+            <p class="subtitle">Iris veri yönetim paneline giriş yaptın.</p>
+            <p class="subtitle">Rol: {{ request.user.groups.all|join:", " }}</p>
+
+            <div class="stats">
+                <div class="stat">Iris kayıtları<strong>{{ sample_count }}</strong></div>
+                <div class="stat">CSV aktarımları<strong>{{ batch_count }}</strong></div>
+            </div>
+
+            <form class="logout" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Çıkış Yap</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
