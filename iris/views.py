@@ -9,7 +9,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import ImportBatch, IrisSample
 from django.contrib.auth import login
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import permission_required
@@ -17,7 +16,8 @@ from .forms import (
     CsvImportForm,
     IrisSampleForm,
     IrisSearchForm,
-    IrisPredictionForm
+    IrisPredictionForm,
+    RegistrationForm
 )
 from .predictor import predict_species
 from django.http import HttpResponse
@@ -36,7 +36,7 @@ def home(request):
 
 def signup(request):
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = RegistrationForm(request.POST)
 
         if form.is_valid():
             user = form.save()
@@ -45,7 +45,7 @@ def signup(request):
             login(request, user)
             return redirect("home")
     else:
-        form = UserCreationForm()
+        form = RegistrationForm()
 
     return render(request, "registration/signup.html", {"form": form})
 
