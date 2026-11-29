@@ -47,3 +47,35 @@ class IrisSearchForm(forms.Form):
 
 class CsvImportForm(forms.Form):
     file = forms.FileField(label="CSV dosyasını seç")
+
+class IrisPredictionForm(forms.Form):
+    ALGORITHM_CHOICES = [
+        ("logistic_regression", "Logistic Regression"),
+        ("knn", "K-Nearest Neighbors"),
+        ("decision_tree", "Decision Tree"),
+    ]
+
+    algorithm = forms.ChoiceField(
+        choices=ALGORITHM_CHOICES,
+        label="Tahmin algoritması",
+    )
+    sepal_length_cm = forms.FloatField(
+        min_value=0,
+        max_value=10,
+        label="Çanak yaprağı uzunluğu (cm)",
+    )
+    sepal_width_cm = forms.FloatField(
+        min_value=0,
+        max_value=10,
+        label="Çanak yaprağı genişliği (cm)",
+    )
+    petal_length_cm = forms.FloatField(
+        min_value=0,
+        max_value=10,
+        label="Taç yaprağı uzunluğu (cm)",
+    )
+    petal_width_cm = forms.FloatField(
+        min_value=0,
+        max_value=10,
+        label="Taç yaprağı genişliği (cm)",
+    )

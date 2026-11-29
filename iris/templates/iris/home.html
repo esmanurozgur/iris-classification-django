@@ -12,6 +12,7 @@
         <section class="card">
             <h1>Hoş geldin, {{ request.user.username }}</h1>
             <p class="subtitle">Iris veri yönetim paneline giriş yaptın.</p>
+            <p><a href="{% url 'predict_iris' %}">Iris türü tahmin et</a></p>
             <p class="subtitle">Rol: {{ request.user.groups.all|join:", " }}</p>
 
             <div class="stats">

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iris Tür Tahmini</title>
+    <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1>Iris Tür Tahmini</h1>
+            <p class="subtitle">
+                Dört ölçümü gir ve kullanmak istediğin algoritmayı seç.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Türü tahmin et</button>
+            </form>
+
+            {% if prediction %}
+                <div class="result">
+                    <h2>Tahmin sonucu</h2>
+                    <p>Tür: <strong>{{ prediction }}</strong></p>
+                    <p>Algoritma: {{ algorithm_name }}</p>
+                </div>
+            {% endif %}
+
+            <p><a href="{% url 'home' %}">Ana sayfaya dön</a></p>
+        </section>
+    </main>
+</body>
+</html>

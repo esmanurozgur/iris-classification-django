@@ -13,7 +13,13 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import permission_required
-from .forms import CsvImportForm,IrisSampleForm, IrisSearchForm
+from .forms import (
+    CsvImportForm,
+    IrisSampleForm,
+    IrisSearchForm,
+    IrisPredictionForm
+)
+from .predictor import predict_species
 from django.http import HttpResponse
 
 
@@ -230,4 +236,42 @@ def sample_import(request):
         request,
         "iris/sample_import.html",
         {"form": form},
+    )
+
+@permission_required("iris.view_irissample", raise_exception=True)
+def predict_iris(request):
+    prediction = None
+    algorithm_name = None
+
+    if request.method == "POST":
+        form = IrisPredictionForm(request.POST)
+
+        if form.is_valid():
+            data = form.cleaned_data
+
+            measurements = [
+                data["sepal_length_cm"],
+                data["sepal_width_cm"],
+                data["petal_length_cm"],
+                data["petal_width_cm"],
+            ]
+
+            prediction = predict_species(
+                measurements,
+                data["algorithm"],
+            )
+            algorithm_name = dict(IrisPredictionForm.ALGORITHM_CHOICES)[
+                data["algorithm"]
+            ]
+    else:
+        form = IrisPredictionForm()
+
+    return render(
+        request,
+        "iris/predict.html",
+        {
+            "form": form,
+            "prediction": prediction,
+            "algorithm_name": algorithm_name,
+        },
     )

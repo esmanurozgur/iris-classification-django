@@ -19,4 +19,5 @@ urlpatterns = [
     path("samples/import/", views.sample_import, name="sample_import"),
     path("api/", include(router.urls)),
     path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
+    path("predict/", views.predict_iris, name="predict_iris"),
 ]
