@@ -106,3 +106,68 @@ a {
 .logout {
     margin-top: 24px;
 }
+.card-wide {
+    width: min(100%, 1000px);
+}
+
+.species-art {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    margin: 24px auto;
+    object-fit: contain;
+}
+
+.species-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.species-card,
+.how-to,
+.measurement-note {
+    padding: 18px;
+    border: 1px solid #dce8e2;
+    border-radius: 14px;
+    background: #f7fbf8;
+}
+
+.species-card h3,
+.how-to h3,
+.measurement-note h3 {
+    margin-top: 0;
+}
+
+.how-to,
+.measurement-note {
+    margin-top: 16px;
+    line-height: 1.7;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #dce8e2;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #edf6f1;
+    color: #18332f;
+}

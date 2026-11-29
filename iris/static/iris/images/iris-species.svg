@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280">
+  <rect width="900" height="280" rx="24" fill="#edf6f1"/>
+  <g stroke="#397354" stroke-width="8" stroke-linecap="round">
+    <path d="M150 205 C150 160 150 130 150 105"/>
+    <path d="M450 205 C450 160 450 130 450 105"/>
+    <path d="M750 205 C750 160 750 130 750 105"/>
+  </g>
+  <g>
+    <g transform="translate(150 105)" fill="#8b78cc">
+      <ellipse cy="-30" rx="23" ry="53"/>
+      <ellipse cx="-34" cy="-5" rx="24" ry="49" transform="rotate(-45 -34 -5)"/>
+      <ellipse cx="34" cy="-5" rx="24" ry="49" transform="rotate(45 34 -5)"/>
+      <ellipse cx="-25" cy="24" rx="20" ry="45" transform="rotate(-65 -25 24)"/>
+      <ellipse cx="25" cy="24" rx="20" ry="45" transform="rotate(65 25 24)"/>
+    </g>
+    <g transform="translate(450 105)" fill="#7655aa">
+      <ellipse cy="-30" rx="23" ry="53"/>
+      <ellipse cx="-34" cy="-5" rx="24" ry="49" transform="rotate(-45 -34 -5)"/>
+      <ellipse cx="34" cy="-5" rx="24" ry="49" transform="rotate(45 34 -5)"/>
+      <ellipse cx="-25" cy="24" rx="20" ry="45" transform="rotate(-65 -25 24)"/>
+      <ellipse cx="25" cy="24" rx="20" ry="45" transform="rotate(65 25 24)"/>
+    </g>
+    <g transform="translate(750 105)" fill="#5143a6">
+      <ellipse cy="-30" rx="23" ry="53"/>
+      <ellipse cx="-34" cy="-5" rx="24" ry="49" transform="rotate(-45 -34 -5)"/>
+      <ellipse cx="34" cy="-5" rx="24" ry="49" transform="rotate(45 34 -5)"/>
+      <ellipse cx="-25" cy="24" rx="20" ry="45" transform="rotate(-65 -25 24)"/>
+      <ellipse cx="25" cy="24" rx="20" ry="45" transform="rotate(65 25 24)"/>
+    </g>
+  </g>
+  <g fill="#18332f" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+    <text x="150" y="250">Iris setosa</text>
+    <text x="450" y="250">Iris versicolor</text>
+    <text x="750" y="250">Iris virginica</text>
+  </g>
+</svg>

@@ -9,11 +9,55 @@
 </head>
 <body>
     <main class="page">
-        <section class="card">
+        <section class="card card-wide">
             <h1>Hoş geldin, {{ request.user.username }}</h1>
             <p class="subtitle">Iris veri yönetim paneline giriş yaptın.</p>
             <p><a href="{% url 'predict_iris' %}">Iris türü tahmin et</a></p>
             <p class="subtitle">Rol: {{ request.user.groups.all|join:", " }}</p>
+            <p><a href="{% url 'sample_list' %}">Iris kayıtlarını yönet</a></p>
+
+            <img
+                class="species-art"
+                src="{% static 'iris/images/iris-species.svg' %}"
+                alt="Setosa, versicolor ve virginica türlerini gösteren Iris çizimi"
+            >
+
+            <h2>Iris türleri</h2>
+
+            <div class="species-grid">
+                <div class="species-card">
+                    <h3>Iris setosa</h3>
+                    <p>Küçük taç yaprakları ve belirgin ölçü özellikleriyle tanınır.</p>
+                </div>
+                <div class="species-card">
+                    <h3>Iris versicolor</h3>
+                    <p>Ölçüleri diğer iki tür arasında özellikler gösterebilir.</p>
+                </div>
+                <div class="species-card">
+                    <h3>Iris virginica</h3>
+                    <p>Genellikle daha büyük çiçek ölçüleriyle ayırt edilir.</p>
+                </div>
+            </div>  
+
+
+            <div class="how-to">
+                 <h3>Uygulama nasıl kullanılır?</h3>
+                <ol>
+                    <li>Dört fiziksel ölçümü gir.</li>
+                    <li>Tahmin algoritmasını seç.</li>
+                    <li>Tahmin edilen Iris türünü incele.</li>
+                </ol>
+            </div>
+
+            <div class="measurement-note">
+                <h3>Kullanılan ölçümler</h3>
+                <ul>
+                    <li>Çanak yaprağı uzunluğu</li>
+                    <li>Çanak yaprağı genişliği</li>
+                    <li>Taç yaprağı uzunluğu</li>
+                    <li>Taç yaprağı genişliği</li>
+                </ul>
+            </div>
 
             <div class="stats">
                 <div class="stat">Iris kayıtları<strong>{{ sample_count }}</strong></div>

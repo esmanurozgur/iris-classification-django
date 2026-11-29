@@ -9,7 +9,7 @@
 </head>
 <body>
     <main class="page">
-        <section class="card">
+        <section class="card card-wide">
             <h1>Iris Kayıtları</h1>
             <p><a href="{% url 'home' %}">Ana sayfaya dön</a></p>
             <p><a href="{% url 'sample_export' %}">CSV olarak indir</a></p>
@@ -21,7 +21,7 @@
                 <button type="submit">Ara</button>
                 <a href="{% url 'sample_list' %}">Filtreleri temizle</a>
             </form>
-
+            <div class="table-wrap"></div>
             <table>
                 <thead>
                     <tr>
@@ -59,6 +59,7 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
         </section>
     </main>
 </body>
