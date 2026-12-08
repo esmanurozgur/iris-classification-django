@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ana Sayfa | Iris</title>
+    {% load static %}
     <link rel="stylesheet" href="{% static 'iris/css/style.css' %}">
 </head>
 <body>
+    {% include "iris/navbar.html" %}
     <main class="page">
         <section class="card card-wide">
             <h1>Hoş geldin, {{ request.user.username }}</h1>
@@ -64,11 +66,9 @@
                 <div class="stat">CSV aktarımları<strong>{{ batch_count }}</strong></div>
             </div>
 
-            <form class="logout" method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">Çıkış Yap</button>
-            </form>
+            
         </section>
     </main>
 </body>
+
 </html>

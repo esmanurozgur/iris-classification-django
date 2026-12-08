@@ -1,0 +1,26 @@
+<nav class="site-navbar">
+  <a class="site-navbar-brand" href="{% url 'home' %}">Iris Uygulaması</a>
+
+  <div class="site-navbar-links">
+    {% if user.is_authenticated %}
+      <a href="{% url 'home' %}">Ana Sayfa</a>
+      <a href="{% url 'sample_list' %}">Iris Kayıtları</a>
+
+      {% if perms.iris.add_irissample %}
+        <a href="{% url 'sample_create' %}">Yeni Kayıt</a>
+        <a href="{% url 'sample_import' %}">CSV İçe Aktar</a>
+      {% endif %}
+
+      <a href="{% url 'predict_iris' %}">Tahmin</a>
+      <a href="/api/samples/" target="_blank" rel="noopener noreferrer">API</a>
+
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="site-navbar-button">Çıkış Yap</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Giriş Yap</a>
+      <a href="{% url 'signup' %}">Kayıt Ol</a>
+    {% endif %}
+  </div>
+</nav>
